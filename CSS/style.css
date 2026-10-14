@@ -6,6 +6,7 @@ html, body {
     margin: 0;
     padding: 0;
 }
-p{
-    font-family: "Lora", serif;
+
+.Contenedor{
+    background-color: aqua;
 }
