@@ -14,42 +14,112 @@
 
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg Contenedor">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="#">FOOD LL</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+<header> <!--Cabecera de la página-->
+    <nav id="header-nav" class="navbar"><!--nav: indica que hay enlaces de navegación,
+        id="header-nav"nombre único que tú eliges. Sirve para aplicar CSS navbar: activa los estilos base
+        de una barra de navegación de Bootstrap.
+        navbar oculta manualmente el menu-->
+        <div class="container-fluid"> <!--Es un contenedor Bootstrap que ocupa todo el ancho disponible y
+        agrega un pequeño espacio interior a los lados.-->
+        <a class="navbar-brand" href="index.html">Food, LLC</a> <!--Esto crea el nombre del sitio.
+        <a> es un enlace.
+        href="index.html" significa que, al hacer clic, vuelves a la página principal.
+        navbar-brand aplica el estilo de marca de una navbar.-->
+        <button
+            class="navbar-toggler d-md-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mobile-menu"
+            aria-controls="mobile-menu"
+            aria-expanded="false"
+            aria-label="Abrir o cerrar menú">
             <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="#">Home</a>
-                </li>
-                <li class="nav-item">
-                <a class="nav-link" href="#">Link</a>
-                </li>
-                <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    Dropdown
-                </a>
-                <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="#">Action</a></li>
-                    <li><a class="dropdown-item" href="#">Another action</a></li>
-                    <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item" href="#">Something else here</a></li>
-                </ul>
-                </li>
-                <li class="nav-item">
-                <a class="nav-link disabled" aria-disabled="true">Disabled</a>
-                </li>
-            </ul>
-            <form class="d-flex" role="search">
-                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
-                <button class="btn btn-outline-success" type="submit">Search</button>
-            </form>
-            </div>
+        </button><!--Es el botón que abrirá el menú en móvil.
+        class "navbar-toggler" Bootstrap le da apariencia de botón para menú.
+        d-md-none: significa “desde tamaño md (768 px) hacia arriba, no mostrar”.
+        por lo tanto:
+        Móvil:    botón visible
+        Tablet:   botón oculto
+        Escritorio: botón oculto-->
+        <!--data-bs-toggle="collapse"
+            data-bs-target="#mobile-menu"
+        Estas dos líneas le dicen a Bootstrap:“Al hacer clic en este botón, abre o cierra el elemento cuyo
+        id es mobile-menu”.-->
+
+        <!-- Los atributos aria-* ayudan a lectores de pantalla:
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        aria-label="Abrir o cerrar menú"
+            aria-controls: indica qué elemento controla el botón.
+            aria-expanded="false": inicialmente el menú está cerrado; Bootstrap lo cambia al abrirlo.
+            aria-label: describe el botón para una persona que usa lector de pantalla.
+        -->
+        </div>
+        <div id="mobile-menu" class="collapse w-100 d-md-none"> <!--Este div contiene el menú.
+            id="mobile-menu": coincide con data-bs-target="#mobile-menu" del botón.
+            collapse: Bootstrap lo deja oculto inicialmente y lo muestra cuando haces clic en el botón.
+            w-100: significa width: 100%; el menú ocupa todo el ancho.
+            d-md-none: desde 768 px hacia arriba queda oculto siempre.
+            -->
+        <ul class="navbar-nav text-center"> <!--<ul> es una lista. Bootstrap usa listas para construir menús.
+            navbar-nav: da estilos de navegación a la lista.
+            text-center: centra el texto.
+            -->
+            <li class="nav-item"> <!--<li>: un elemento de la lista.
+                nav-item: identifica ese elemento como ítem de navegación.
+                -->
+            <a class="nav-link" href="#our-menu">Chicken</a> <!--<a>: el enlace clickeable.-->
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="#our-menu">Beef</a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="#our-menu">Sushi</a>
+            </li>
+            <!-- nav-link: le aplica estilo Bootstrap.
+            href="#our-menu": al hacer clic, el navegador busca un elemento que tenga id="our-menu" y
+            desplaza la página hasta él.
+            -->
+        </ul>
         </div>
     </nav>
+</header>
+<main><!--main significa: “aquí está el contenido principal de esta página”.Solo debería haber un <main> por página.-->
+    <h1 id="our-menu" class="text-center my-4">Our Menu</h1><!--<h1>: título más importante de la página
+        id="our-menu": le da un nombre único. Por eso los enlaces del menú usan href="#our-menu": al hacer clic,
+        bajan hasta este título.
+        text-center: clase Bootstrap que centra el texto.
+        my-4: agrega margen vertical arriba y abajo.
+        - m = margin.
+        - y = eje vertical: arriba y abajo.
+        - 4 = tamaño de espacio predefinido por Bootstrap
+        -->
+    <div class="container-fluid"> <!--Es un contenedor que ocupa prácticamente todo el ancho de la pantalla.
+        Bootstrap recomienda usar un contenedor antes de crear filas y columnas.-->
+        <div class="row"> <!--Una row es una fila. Bootstrap divide cada fila en 12 partes imaginarias.-->
+        <section class="col-12"> <!--col-12 significa que esta sección usa las 12 partes de la fila:
+            Es la equivalencia moderna de col-xs-12 de Bootstrap 3. Como no tiene prefijo (sm, md, etc.),
+            se aplica en todos los tamaños: móvil, tablet y escritorio.
+            -->
+            <div class="menu-section"> <!--Esta clase no pertenece a Bootstrap: la creamos nosotros
+                para aplicar estilos propios desde tu archivo CSS.-->
+            <h2 class="text-center">Chicken</h2> <!--<h2> es un subtítulo, jerárquicamente debajo del <h1>.
+                text-center lo centra.-->
+            <p>
+                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quo itaque voluptas qui nisi
+                reiciendis delectus voluptatem porro optio, cum odio doloremque commodi corporis? Alias aperiam
+                architecto harum doloribus ex velit.<br><br>
+                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Nam, laudantium quas placeat odit at
+                rem vel asperiores ducimus consectetur sed odio error maiores animi libero. Doloremque dolorem
+                amet qui molestias? Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque illo enim,
+                saepe eos ipsam sint quaerat debitis aspernatur possimus laborum ea! Iusto repellat quos ipsam
+                quo illo dolor libero non!
+            </p>
+            </div>
+        </section>
+        </div>
+    </div>
+</main>
     <script src="Js/bootstrap.bundle.js"></script>
 </body>
 </html>
