@@ -1,45 +1,67 @@
-html, body {
-    font-family: "Oxygen", sans-serif;
-    color: #fff;
-    background-color: #61122f;
+html, body { /* Aplica estas reglas tanto al documento (html)
+    como al contenido visible (body).*/
+    font-family: "Oxygen", sans-serif;/*Usa la fuente Oxygen. Si no carga
+    por algún problema de red, el navegador usa cualquier fuente
+    sin serifas (sans-serif) como alternativa.*/
+    color: #fff; /*Color de texto blanco.*/
+    background-color: #61122f;/*Color de fondo vinotinto para la página.*/
     margin: 0;
     padding: 0;
+    /*Los navegadores agregan márgenes por defecto al body.
+    Estas líneas los eliminan para que el fondo y la navbar
+    lleguen hasta los bordes de la pantalla.*/
 }
-#header-nav {
+#header-nav { /*signa un color de fondo claro.
+El símbolo # significa “buscar un id”.*/
     background-color: #f5ecec;
 }
-.navbar-brand {
-    color: #000;
-    font-family: "Lora", serif;
-    font-size: 30px;
-    font-weight: 800;
+.navbar-brand {/*El punto . significa “buscar una clase”. Esta regla
+    selecciona Food, LLC*/
+    color: #000;/*Texto negro.*/
+    font-family: "Lora", serif;/*Para el nombre del restaurante se usa Lora.
+    Si no carga, se usa cualquier fuente con serifas (serif).*/
+    font-size: 30px;/*Tamaño del texto: 30 píxeles.*/
+    font-weight: 800;/*Grosor de la letra. 800 es muy grueso,
+    parecido a “Extra Bold”.*/
+    transition: 0.3s;/*transición en la regla principal, para que también sea suave cuando el cursor salga:*/
 }
 
-.navbar-brand:hover {
+.navbar-brand:hover { /*“cuando el cursor está encima”.*/
     color: #61122f;
     transition: 0.3s;
+    /*Al poner el cursor sobre Food, LLC, el texto cambia a vinotinto.
+    transition: 0.3s hace que el cambio ocurra suavemente durante 0,3 
+    segundos.*/
 }
 
 #mobile-menu {
-    background-color: #ece6e6;
+    background-color: #ece6e6;/*le da fondo gris claro cuando el menú
+    se despliega.*/
 }
 
-#mobile-menu .nav-link {
-    color: #8d8d8d;
-    border-top: 2px solid #61122f;
-    border-radius: 15px;
+#mobile-menu .nav-link {/*Busca elementos con clase nav-link que estén
+    dentro del elemento con id mobile-menu*/
+    color: #777777;
+    border-top: 2px solid #61122f;/*2px: grosor, solid: línea continua. */
+    border-radius: 15px;/*Redondea las esquinas del borde.
+    Como solo existe borde arriba, el efecto será más sutil
+    que si el enlace tuviera borde completo.*/
+    transition: 0.3s;
 }
 
-#mobile-menu .nav-link:hover {
-    color: #db0404;
+#mobile-menu .nav-link:hover {/*Cuando pones el cursor sobre Chicken,
+    Beef o Sushi, su texto cambia a vinotinto durante 0,7 segundos.*/
+    color: #61122f;
+    transition: 0.7s;
 
 }
 
 .menu-section {
-    min-height: 1000px;
-    padding: 1rem;
-}
-
-.nav-item{
-    color: aqua;
+    min-height: 1000px;/*La sección tendrá como mínimo 1000 píxeles de alto.
+    El objetivo es que la página sea lo bastante larga para necesitar scroll,
+    como exige la tarea.*/
+    padding: 1rem;/*Agrega espacio interior entre el contenido y los bordes
+    de la sección.
+    1rem normalmente equivale a 16 píxeles,
+    porque el tamaño habitual de fuente raíz es 16px.*/
 }
